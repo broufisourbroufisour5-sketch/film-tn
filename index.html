@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Film tn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .play {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .play:before {
+      content: "";
+      margin-left: 5px;
+      width: 0;
+      height: 0;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 25px solid black;
+    }
+  </style>
+</head>
+<body onclick="playVideo()">
+
+<div class="play"></div>
+
+<script>
+function playVideo(){
+  window.location.href = "https://drive.google.com/file/d/1YwbX2ni9Y9lPaR_j9O6RoVfgRm-6WCFx/preview";
+}
+</script>
+
+</body>
+</html>
